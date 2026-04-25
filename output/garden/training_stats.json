@@ -1,0 +1,6 @@
+{
+  "training_time_seconds": 184.3,
+  "gaussian_count": 742265,
+  "iterations": 30000,
+  "scene": "C:\\Opt\\Niharika\\CV\\FastGS\\datasets\\mipnerf360\\garden"
+}

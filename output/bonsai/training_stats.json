@@ -1,0 +1,6 @@
+{
+  "training_time_seconds": 142.0,
+  "gaussian_count": 277420,
+  "iterations": 30000,
+  "scene": "C:\\Opt\\Niharika\\CV\\FastGS\\datasets\\mipnerf360\\bonsai"
+}

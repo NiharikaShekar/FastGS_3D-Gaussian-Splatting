@@ -173,8 +173,21 @@ def training(dataset, opt, pipe, testing_iterations, saving_iterations, checkpoi
             total_time += (iter_time + optim_time) / 1e3
 
     # scene.save(iteration)
-    print(f"Gaussian number: {gaussians._xyz.shape[0]}")
-    print(f"Training time: {total_time}")
+    gaussian_count = gaussians._xyz.shape[0]
+    print(f"Gaussian number: {gaussian_count}")
+    print(f"Training time: {total_time:.2f}s")
+
+    import json as _json
+    stats = {
+        "training_time_seconds": round(total_time, 2),
+        "gaussian_count": gaussian_count,
+        "iterations": opt.iterations,
+        "scene": dataset.source_path,
+    }
+    stats_path = os.path.join(dataset.model_path, "training_stats.json")
+    with open(stats_path, "w") as f:
+        _json.dump(stats, f, indent=2)
+    print(f"Training stats saved to {stats_path}")
     
 def prepare_output_and_logger(args):    
     if not args.model_path:

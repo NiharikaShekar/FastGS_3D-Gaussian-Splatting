@@ -1,0 +1,30 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Build artifacts
+build/
+dist/
+*.so
+*.pyd
+
+# Datasets (too large)
+datasets/
+
+# Rendered images and point clouds (too large)
+output/*/test/
+output/*/train/
+output/*/point_cloud/
+
+# Dataset-derived files in output
+output/*/input.ply
+output/*/cameras.json
+
+# Random UUID output folders (failed/test runs)
+output/[0-9a-f][0-9a-f][0-9a-f][0-9a-f]*/
+
+# Training log (runtime artifact)
+training_log.txt
+training_errors.txt

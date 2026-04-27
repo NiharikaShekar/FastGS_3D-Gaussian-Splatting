@@ -13,15 +13,15 @@ function Run-Scene {
 }
 
 # --- TRAINING ---
-Run-Scene "uic_logo" @("-s","./datasets/uic_logo","--densification_interval","500","--optimizer_type","default","--test_iterations","30000","--grad_abs_thresh","0.001")
-Run-Scene "bench"    @("-s","./datasets/bench","--densification_interval","500","--optimizer_type","default","--test_iterations","30000","--grad_abs_thresh","0.001")
+Run-Scene "logo"             @("-s","./datasets/uic_logo","--eval","--densification_interval","500","--optimizer_type","default","--test_iterations","30000","--grad_abs_thresh","0.001")
+Run-Scene "uic_campus_bench" @("-s","./datasets/bench","--eval","--densification_interval","500","--optimizer_type","default","--test_iterations","30000","--grad_abs_thresh","0.001")
 
 # --- RENDERING ---
 Write-Host "========================================"
 Write-Host "RENDERING  $(Get-Date -Format 'HH:mm:ss')"
 Write-Host "========================================"
-& $PYTHON render.py -m "output/uic_logo"
-& $PYTHON render.py -m "output/bench"
+& $PYTHON render.py -m "output/logo" --skip_train
+& $PYTHON render.py -m "output/uic_campus_bench" --skip_train
 
 Write-Host "========================================"
 Write-Host "ALL DONE  $(Get-Date -Format 'HH:mm:ss')"
